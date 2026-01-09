@@ -8,8 +8,6 @@ import jakarta.validation.constraints.Pattern;
 
 public record DadosCadastroPacienteDTO(
         @NotBlank
-        Long id,
-        @NotBlank
         String nome,
         @NotBlank
         @Email

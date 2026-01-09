@@ -1,4 +1,4 @@
-package med.voll.api.endereco;
+package med.voll.api.model;
 
 
 import jakarta.persistence.Embeddable;
@@ -13,7 +13,7 @@ import med.voll.api.DTO.DadosEnderecoDTO;
 @Getter // gera os getters
 @NoArgsConstructor // gera o construtor sem nenhum argumentos que a jpa exige
 @AllArgsConstructor // Construtor com todos argumentos
-public class Endereco {
+public class EnderecoEntity {
     private String logradouro;
     private String bairro;
     private String cep;
@@ -22,7 +22,7 @@ public class Endereco {
     private String complemento;
     private String numero;
 
-    public Endereco(DadosEnderecoDTO dados) { // construtor
+    public EnderecoEntity(DadosEnderecoDTO dados) { // construtor
         this.logradouro = dados.logradouro();
         this.bairro = dados.bairro();
         this.cep = dados.cep();

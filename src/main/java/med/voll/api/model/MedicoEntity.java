@@ -8,7 +8,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import med.voll.api.DTO.DadosAtualizarMedicosDTO;
 import med.voll.api.DTO.DadosCadastroMedicoDTO;
-import med.voll.api.endereco.Endereco;
 import med.voll.api.enums.Especialidade;
 import med.voll.api.enums.StatusMedico;
 
@@ -34,7 +33,7 @@ public class MedicoEntity {
     private Especialidade especialidade;
 
     @Embedded // diz que essa classe nao vai ser uma tabela a parte e sim uma coluna na tabela medicos
-    private Endereco endereco;
+    private EnderecoEntity endereco;
 
     @Enumerated(EnumType.STRING)
     private StatusMedico stMedico;
@@ -45,7 +44,7 @@ public class MedicoEntity {
         this.telefone = dados.telefone();
         this.crm = dados.crm();
         this.especialidade = dados.especialidade();
-        this.endereco = new Endereco(dados.endereco());
+        this.endereco = new EnderecoEntity(dados.endereco());
 
         if (dados.stMedico() != null) {
             this.stMedico = dados.stMedico();

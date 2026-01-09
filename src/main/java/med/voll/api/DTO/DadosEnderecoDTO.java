@@ -2,7 +2,7 @@ package med.voll.api.DTO;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
-import med.voll.api.endereco.Endereco;
+import med.voll.api.model.EnderecoEntity;
 
 public record DadosEnderecoDTO(
         @NotBlank
@@ -19,7 +19,7 @@ public record DadosEnderecoDTO(
         String complemento,
         String numero) {
 
-    public DadosEnderecoDTO(Endereco endereco) {
+    public DadosEnderecoDTO(EnderecoEntity endereco) {
         this(
                 endereco.getLogradouro(),
                 endereco.getBairro(),

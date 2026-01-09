@@ -2,9 +2,10 @@ package med.voll.api.model;
 
 
 import jakarta.persistence.*;
+import jakarta.validation.Valid;
 import lombok.*;
+import med.voll.api.DTO.DadosAtualizarPacienteDTO;
 import med.voll.api.DTO.DadosCadastroPacienteDTO;
-import med.voll.api.endereco.Endereco;
 
 @Entity(name = "pacientes")
 @Table(name = "PACIENTE")
@@ -25,14 +26,27 @@ public class PacienteEntity {
     private String telefone;
 
     @Embedded
-    private Endereco endereco;
+    private EnderecoEntity endereco;
 
     public PacienteEntity(DadosCadastroPacienteDTO dados) {
         this.nome = dados.nome();
         this.email = dados.email();
         this.cpf = dados.cpf();
         this.telefone = dados.telefone();
-        this.endereco =  new Endereco(dados.endereco());
+        this.endereco =  new EnderecoEntity(dados.endereco());
+    }
+
+    public void atualizarInformacoes(@Valid DadosAtualizarPacienteDTO dados) { //metodo para atualizar os campos
+        if (dados.nome() != null) { //verifica se o campo é diferente de null antes de sobreescrever
+            this.nome = dados.nome();
+        }
+        if (dados.telefone() != null) {
+            this.telefone = dados.telefone();
+        }
+        if (dados.endereco() != null) {
+            this.endereco.atualizarInformacoes(dados.endereco()); // utiliza a funcao do proprio endereco para verificar os campos e sobreescrever
+        }
+
     }
 
 
